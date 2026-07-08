@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>예산 집행 이상징후 점검 보고서</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        color: #222;
+        line-height: 1.6;
+    }
+    h1 {
+        background: #f2f4f7;
+        padding: 16px;
+        border-left: 6px solid #333;
+    }
+    h2 {
+        margin-top: 30px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 6px;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background: #f7f7f7;
+    }
+    .box {
+        background: #fafafa;
+        border: 1px solid #ddd;
+        padding: 12px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>예산 집행 이상징후 점검 보고서</h1>
+
+<div class="box">
+    <p><strong>전체 지출 건수:</strong> 20건</p>
+    <p><strong>탐지된 이상징후 건수:</strong> 16건</p>
+</div>
+
+<h2>1. 탐지 규칙</h2>
+<ul>
+    <li>중복 의심: vendor + amount + spend_date 동일</li>
+    <li>한도 초과: budget_category별 기준금액 초과</li>
+    <li>주말 집행: spend_date가 토요일 또는 일요일</li>
+    <li>부적절 품목: 금지어 목록 포함</li>
+</ul>
+
+<h2>2. 예산 항목별 기준금액</h2>
+<table>
+    <tr>
+        <th>예산 항목</th>
+        <th>기준금액</th>
+    </tr>
+    <tr><td>사무관리비</td><td>500,000원</td></tr><tr><td>행사운영비</td><td>3,000,000원</td></tr><tr><td>업무추진비</td><td>500,000원</td></tr><tr><td>재료비</td><td>1,000,000원</td></tr><tr><td>용역비</td><td>10,000,000원</td></tr><tr><td>시설비</td><td>20,000,000원</td></tr>
+</table>
+<p>기타 항목 기본 기준금액: 1,000,000원</p>
+
+<h2>3. 금지어 목록</h2>
+<p>주류, 담배, 상품권, 유흥, 골프, 명품, 개인물품</p>
+
+<h2>4. 이상징후 요약</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>issue_type</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>한도 초과</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>중복 의심</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>부적절 품목</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>주말 집행</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. 이상징후 상세 내역</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>issue_type</th>
+      <th>reason</th>
+      <th>rule_value</th>
+      <th>spend_id</th>
+      <th>spend_date</th>
+      <th>department</th>
+      <th>vendor</th>
+      <th>item</th>
+      <th>amount</th>
+      <th>budget_category</th>
+      <th>approver</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>중복 의심</td>
+      <td>vendor + amount + spend_date가 동일합니다.</td>
+      <td>봉화프린트 / 380,000원 / 2026-06-12</td>
+      <td>S008</td>
+      <td>2026-06-12</td>
+      <td>새마을경제과</td>
+      <td>봉화프린트</td>
+      <td>리플릿 인쇄</td>
+      <td>380000</td>
+      <td>사무관리비</td>
+      <td>오지훈</td>
+    </tr>
+    <tr>
+      <td>중복 의심</td>
+      <td>vendor + amount + spend_date가 동일합니다.</td>
+      <td>봉화프린트 / 380,000원 / 2026-06-12</td>
+      <td>S009</td>
+      <td>2026-06-12</td>
+      <td>새마을경제과</td>
+      <td>봉화프린트</td>
+      <td>리플릿 인쇄</td>
+      <td>380000</td>
+      <td>사무관리비</td>
+      <td>오지훈</td>
+    </tr>
+    <tr>
+      <td>중복 의심</td>
+      <td>vendor + amount + spend_date가 동일합니다.</td>
+      <td>봉화농자재 / 950,000원 / 2026-06-17</td>
+      <td>S013</td>
+      <td>2026-06-17</td>
+      <td>농정축산과</td>
+      <td>봉화농자재</td>
+      <td>비료 및 종자 구입</td>
+      <td>950000</td>
+      <td>재료비</td>
+      <td>최하나</td>
+    </tr>
+    <tr>
+      <td>중복 의심</td>
+      <td>vendor + amount + spend_date가 동일합니다.</td>
+      <td>봉화농자재 / 950,000원 / 2026-06-17</td>
+      <td>S014</td>
+      <td>2026-06-17</td>
+      <td>농정축산과</td>
+      <td>봉화농자재</td>
+      <td>비료 및 종자 구입</td>
+      <td>950000</td>
+      <td>재료비</td>
+      <td>최하나</td>
+    </tr>
+    <tr>
+      <td>한도 초과</td>
+      <td>시설비 기준금액 20,000,000원을 초과했습니다.</td>
+      <td>집행금액 21,500,000원</td>
+      <td>S006</td>
+      <td>2026-06-10</td>
+      <td>도시계획과</td>
+      <td>청량건설</td>
+      <td>시설 보수 공사</td>
+      <td>21500000</td>
+      <td>시설비</td>
+      <td>정유진</td>
+    </tr>
+    <tr>
+      <td>한도 초과</td>
+      <td>사무관리비 기준금액 500,000원을 초과했습니다.</td>
+      <td>집행금액 600,000원</td>
+      <td>S007</td>
+      <td>2026-06-11</td>
+      <td>주민복지과</td>
+      <td>늘봄마트</td>
+      <td>상품권 구입</td>
+      <td>600000</td>
+      <td>사무관리비</td>
+      <td>강도현</td>
+    </tr>
+    <tr>
+      <td>한도 초과</td>
+      <td>사무관리비 기준금액 500,000원을 초과했습니다.</td>
+      <td>집행금액 1,200,000원</td>
+      <td>S010</td>
+      <td>2026-06-13</td>
+      <td>도시계획과</td>
+      <td>로컬디자인</td>
+      <td>공간활성화 홍보물 제작</td>
+      <td>1200000</td>
+      <td>사무관리비</td>
+      <td>윤지아</td>
+    </tr>
+    <tr>
+      <td>한도 초과</td>
+      <td>행사운영비 기준금액 3,000,000원을 초과했습니다.</td>
+      <td>집행금액 3,300,000원</td>
+      <td>S016</td>
+      <td>2026-06-19</td>
+      <td>문화관광과</td>
+      <td>산들기획</td>
+      <td>행사 음향 장비 임차</td>
+      <td>3300000</td>
+      <td>행사운영비</td>
+      <td>이서연</td>
+    </tr>
+    <tr>
+      <td>한도 초과</td>
+      <td>용역비 기준금액 10,000,000원을 초과했습니다.</td>
+      <td>집행금액 12,500,000원</td>
+      <td>S019</td>
+      <td>2026-06-23</td>
+      <td>도시계획과</td>
+      <td>로컬브랜딩랩</td>
+      <td>브랜드 개발 용역</td>
+      <td>12500000</td>
+      <td>용역비</td>
+      <td>윤지아</td>
+    </tr>
+    <tr>
+      <td>한도 초과</td>
+      <td>사무관리비 기준금액 500,000원을 초과했습니다.</td>
+      <td>집행금액 720,000원</td>
+      <td>S020</td>
+      <td>2026-06-24</td>
+      <td>기획감사실</td>
+      <td>명품샵</td>
+      <td>명품 기념품 구입</td>
+      <td>720000</td>
+      <td>사무관리비</td>
+      <td>김민수</td>
+    </tr>
+    <tr>
+      <td>주말 집행</td>
+      <td>집행일이 토요일입니다.</td>
+      <td>2026-06-06</td>
+      <td>S003</td>
+      <td>2026-06-06</td>
+      <td>문화관광과</td>
+      <td>한빛이벤트</td>
+      <td>행사 홍보 현수막</td>
+      <td>450000</td>
+      <td>행사운영비</td>
+      <td>이서연</td>
+    </tr>
+    <tr>
+      <td>주말 집행</td>
+      <td>집행일이 토요일입니다.</td>
+      <td>2026-06-13</td>
+      <td>S010</td>
+      <td>2026-06-13</td>
+      <td>도시계획과</td>
+      <td>로컬디자인</td>
+      <td>공간활성화 홍보물 제작</td>
+      <td>1200000</td>
+      <td>사무관리비</td>
+      <td>윤지아</td>
+    </tr>
+    <tr>
+      <td>주말 집행</td>
+      <td>집행일이 토요일입니다.</td>
+      <td>2026-06-20</td>
+      <td>S017</td>
+      <td>2026-06-20</td>
+      <td>재무과</td>
+      <td>카페솔향</td>
+      <td>회의 다과 구입</td>
+      <td>140000</td>
+      <td>사무관리비</td>
+      <td>김세영</td>
+    </tr>
+    <tr>
+      <td>부적절 품목</td>
+      <td>금지어 포함: 상품권</td>
+      <td>상품권 구입</td>
+      <td>S007</td>
+      <td>2026-06-11</td>
+      <td>주민복지과</td>
+      <td>늘봄마트</td>
+      <td>상품권 구입</td>
+      <td>600000</td>
+      <td>사무관리비</td>
+      <td>강도현</td>
+    </tr>
+    <tr>
+      <td>부적절 품목</td>
+      <td>금지어 포함: 담배</td>
+      <td>담배 선물세트</td>
+      <td>S015</td>
+      <td>2026-06-18</td>
+      <td>총무과</td>
+      <td>청운상사</td>
+      <td>담배 선물세트</td>
+      <td>120000</td>
+      <td>업무추진비</td>
+      <td>박준호</td>
+    </tr>
+    <tr>
+      <td>부적절 품목</td>
+      <td>금지어 포함: 명품</td>
+      <td>명품 기념품 구입</td>
+      <td>S020</td>
+      <td>2026-06-24</td>
+      <td>기획감사실</td>
+      <td>명품샵</td>
+      <td>명품 기념품 구입</td>
+      <td>720000</td>
+      <td>사무관리비</td>
+      <td>김민수</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
